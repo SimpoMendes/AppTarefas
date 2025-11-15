@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;700&display=swap" rel="stylesheet">
+  <title>To DO List</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4caf50">
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</head>
+<body>
+  <header>
+    <h1>Planner Semanal</h1>
+    <button id="exportar-pdf">📄 Exportar para PDF</button>
+  </header>
+  <main>
+    <div class="week">
+      <div class="day" id="segunda"></div>
+      <div class="day" id="terça"></div>
+      <div class="day" id="quarta"></div>
+      <div class="day" id="quinta"></div>
+      <div class="day" id="sexta"></div>
+      <div class="day" id="sabado"></div>
+      <div class="day" id="domingo"></div>
+    </div>
+    
+    <section class="extras">
+      <div class="box" id="ideias">
+        <h3>Anote as ideias</h3>
+        <div class="input-group">
+          <input type="text" id="nova-ideia" placeholder="Digite uma ideia..." />
+          <button id="add-ideia">Adicionar</button>
+        </div>
+        <ul id="lista-ideias"></ul>
+      </div>
+
+      <div class="box" id="grafico-progresso">
+        <h3>Progresso da Semana</h3>
+        <canvas id="graficoTarefas" width="400" height="200"></canvas>
+      </div>
+
+      <div class="box" id="checklist">
+        <h3>Checklist</h3>
+        <div class="input-group">
+          <input type="text" id="novo-item" placeholder="Novo item..." />
+          <button id="add-item">Adicionar</button>
+        </div>
+        <ul id="lista-checklist"></ul>
+      </div>
+
+      <div class="box" id="notas">
+        <h3>Notas</h3>
+        <div class="input-group">
+          <textarea id="nova-nota" placeholder="Escreva uma nota..."></textarea>
+          <button id="add-nota">Salvar nota</button>
+        </div>
+        <ul id="lista-notas"></ul>
+      </div>
+
+      <div class="box" id="foco">
+        <h3>Modo Foco (Pomodoro)</h3>
+        <div class="timer">
+          <span id="tempo">25:00</span>
+          <div class="buttons">
+            <button id="iniciar">Iniciar</button>
+            <button id="parar">Parar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="habitos-section">
+      <div class="box" id="habitos">
+        <h3>Hábitos</h3>
+        <div class="input-group">
+          <input type="text" id="novo-habito" placeholder="Novo hábito..." />
+          <button id="add-habito">Adicionar</button>
+        </div>
+        <div class="habitos-scroll">
+          <table id="tabela-habitos">
+            <thead>
+              <tr>
+                <th>Hábito</th>
+                <th>Seg</th>
+                <th>Ter</th>
+                <th>Qua</th>
+                <th>Qui</th>
+                <th>Sex</th>
+                <th>Sáb</th>
+                <th>Dom</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

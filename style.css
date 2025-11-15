@@ -1,0 +1,306 @@
+:root {
+  --rosa-claro: #FADADD;
+  --azul-bebe: #D0EFFF;
+  --verde-menta: #DFFFD6;
+  --lilas-suave: #E6DAF8;
+  --amarelo-claro: #FFF9C4;
+  --fonte: "Karla", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--fonte);
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, var(--azul-bebe), var(--rosa-claro));
+  color: #333;
+  min-height: 100vh;
+}
+
+/* Cabeçalho */
+header {
+  background: linear-gradient(to right, var(--lilas-suave), var(--rosa-claro));
+  color: #2e075d;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+}
+#exportar-pdf {
+  background-color: #4a148c;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 10px 0;
+  transition: background-color 0.3s ease;
+}
+
+#exportar-pdf:hover {
+  background-color: #6a1bb0;
+}
+
+/* Layout semanal */
+.week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Bloco de cada dia */
+.day {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  border-left: 6px solid var(--verde-menta);
+  display: flex;
+  flex-direction: column;
+}
+
+.day h2 {
+  margin-bottom: 1rem;
+  color: #560f52;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* Input de tarefas */
+.task-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.task-input input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.task-input .add-btn {
+  padding: 0.6rem 1rem;
+  background: var(--verde-menta);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Lista de tarefas */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: var(--amarelo-claro);
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+li.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+li button {
+  background: transparent;
+  border: none;
+  color: #d32f2f;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Botão de reset */
+.reset-container {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.reset-btn {
+  padding: 0.6rem 1rem;
+  background: var(--rosa-claro);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+}
+
+/* Seções extras */
+.extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-left: 6px solid var(--lilas-suave);
+  overflow: hidden;
+}
+
+.box h3 {
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #380558;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.input-group input,
+.input-group textarea {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #65334d;
+  border-radius: 8px;
+}
+
+.input-group button {
+  padding: 0.6rem 1rem;
+  background: var(--verde-menta);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Modo Foco */
+#foco .timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+#tempo {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #011302;
+}
+
+#foco .buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+#foco button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--verde-menta);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Seção de hábitos */
+.habitos-section {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.habitos-section .box {
+  max-width: 800px;
+  width: 100%;
+}
+
+.habitos-scroll {
+  width: 100%;
+  overflow-x: auto;
+  display: block;
+}
+
+.habitos-scroll table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.habitos-scroll th,
+.habitos-scroll td {
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.habitos-scroll th {
+  background-color: var(--azul-bebe);
+  color: #333;
+}
+
+.habitos-scroll td button {
+  background: transparent;
+  border: none;
+  color: #d32f2f;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  .week,
+  .extras {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .task-input {
+    flex-direction: column;
+  }
+
+  .task-input input,
+  .task-input .add-btn,
+  .reset-btn {
+    width: 100%;
+  }
+
+  textarea {
+    height: 80px;
+  }
+
+  .habitos-section {
+    padding: 1rem;
+  }
+}
